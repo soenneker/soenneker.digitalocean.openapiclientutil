@@ -46,7 +46,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.DigitalOcean.HttpClients" Version="11.0.134" />
+        <PackageReference Include="Soenneker.DigitalOcean.HttpClients" Version="11.0.136" />
         <PackageReference Include="Soenneker.DigitalOcean.OpenApiClient" Version="11.0.106" />
     </ItemGroup>
 </Project>
