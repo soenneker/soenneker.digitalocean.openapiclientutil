@@ -20,9 +20,10 @@ public sealed class DigitalOceanOpenApiClientUtil : IDigitalOceanOpenApiClientUt
 
     public DigitalOceanOpenApiClientUtil(IDigitalOceanOpenApiHttpClient httpClientUtil, IConfiguration configuration)
     {
-        _client = new AsyncSingleton<DigitalOceanOpenApiClient>(async token =>
+        _client = new AsyncSingleton<DigitalOceanOpenApiClient>(httpClientUtil, static async (state, token) =>
         {
-            HttpClient httpClient = await httpClientUtil.Get(token).NoSync();
+            var clientProvider = (IDigitalOceanOpenApiHttpClient)state;
+            HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
             var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
 
