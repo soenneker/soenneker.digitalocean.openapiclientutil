@@ -16,6 +16,7 @@ namespace Soenneker.DigitalOcean.OpenApiClientUtil;
 /// <inheritdoc cref="IDigitalOceanOpenApiClientUtil" />
 public sealed class DigitalOceanOpenApiClientUtil : IDigitalOceanOpenApiClientUtil
 {
+    private static readonly AnonymousAuthenticationProvider _authenticationProvider = new();
     private readonly AsyncSingleton<DigitalOceanOpenApiClient> _client;
 
     public DigitalOceanOpenApiClientUtil(IDigitalOceanOpenApiHttpClient httpClientUtil, IConfiguration configuration)
@@ -25,7 +26,7 @@ public sealed class DigitalOceanOpenApiClientUtil : IDigitalOceanOpenApiClientUt
             var clientProvider = (IDigitalOceanOpenApiHttpClient)state;
             HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
-            var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
+            var requestAdapter = new HttpClientRequestAdapter(_authenticationProvider, httpClient: httpClient);
 
             return new DigitalOceanOpenApiClient(requestAdapter);
         });
